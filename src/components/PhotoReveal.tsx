@@ -1,41 +1,27 @@
 "use client";
 
-import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Download } from "lucide-react";
-import { useState } from "react";
-import Me from "@/assets/me.png";
+import Me from "@/assets/me.jpeg";
 
 export default function PhotoReveal() {
-  /* Cursor Parallax Motion */
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const [hovered, setHovered] = useState(false);
-
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  }
-
   return (
-    <section className="relative py-56 px-6 overflow-hidden">
+    <section className="relative py-52 px-6 overflow-hidden">
       {/* =============================== */}
-      {/* Background Atmosphere */}
+      {/* Soft Premium Background */}
       {/* =============================== */}
       <div className="absolute inset-0">
-        {/* Deep Green Orb */}
+        {/* Glow Orb */}
         <div
-          className="absolute top-1/2 left-1/2 h-[1000px] w-[1000px]
+          className="absolute top-1/4 left-1/2 h-[750px] w-[750px]
           -translate-x-1/2 -translate-y-1/2 rounded-full
-          bg-green-500/10 blur-[280px]"
+          bg-green-500/10 blur-[220px]"
         />
 
-        {/* Grain Texture */}
+        {/* Grain */}
         <div
-          className="absolute inset-0 opacity-[0.06]"
+          className="absolute inset-0 opacity-[0.04]"
           style={{
             backgroundImage:
               "url('https://grainy-gradients.vercel.app/noise.svg')",
@@ -44,109 +30,63 @@ export default function PhotoReveal() {
       </div>
 
       {/* =============================== */}
-      {/* Split Layout */}
+      {/* Layout */}
       {/* =============================== */}
       <motion.div
-        initial={{ opacity: 0, y: 120 }}
+        initial={{ opacity: 0, y: 90 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 1.4,
-          ease: [0.25, 0.1, 0.25, 1],
-        }}
-        viewport={{ once: false, amount: 0.4 }}
+        transition={{ duration: 1.2 }}
+        viewport={{ once: true }}
         className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center"
       >
         {/* =============================== */}
-        {/* LEFT: Cinematic Parallax Portrait */}
+        {/* LEFT: Proper Profile Image */}
         {/* =============================== */}
         <motion.div
-          onMouseMove={handleMove}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          className="relative flex justify-center items-center"
+          whileHover={{ scale: 1.04 }}
+          transition={{ duration: 0.6 }}
+          className="relative flex justify-center"
         >
-          {/* Cursor Reactive Glow Lens */}
-          <motion.div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background: useMotionTemplate`
-                radial-gradient(
-                  320px circle at ${mouseX}px ${mouseY}px,
-                  rgba(0,255,140,0.22),
-                  transparent 72%
-                )
-              `,
-            }}
-          />
+          {/* Outer Ring */}
+          <div className="absolute h-[360px] w-[360px] md:h-[430px] md:w-[430px] rounded-full border border-white/15" />
 
-          {/* Soft Halo Behind Portrait */}
+          {/* Soft Glow */}
+          <div className="absolute h-[360px] w-[360px] md:h-[430px] md:w-[430px] rounded-full bg-green-400/10 blur-[110px]" />
+
+          {/* Profile Image Frame */}
           <div
-            className="absolute top-1/2 left-1/2 h-[520px] w-[520px]
-            -translate-x-1/2 -translate-y-1/2 rounded-full
-            bg-green-400/20 blur-[160px]"
-          />
-
-          {/* Ground Shadow Anchor */}
-          <div className="absolute bottom-8 h-20 w-72 bg-black/50 blur-3xl rounded-full" />
-
-          {/* True Parallax Movement */}
-          <motion.div
-            animate={
-              hovered
-                ? {
-                    x: mouseX.get() / 35 - 8,
-                    y: mouseY.get() / 35 - 8,
-                  }
-                : { x: 0, y: 0 }
-            }
-            transition={{
-              type: "spring",
-              stiffness: 90,
-              damping: 18,
-            }}
-            className="relative"
+            className="relative h-[320px] w-[320px] md:h-[390px] md:w-[390px]
+            rounded-full overflow-hidden shadow-2xl border border-white/10"
           >
             <Image
               src={Me}
-              alt="Rajjak portrait"
+              alt="Rajjak Ahmed"
+              fill
               priority
-              className="w-[380px] md:w-[470px]
-              opacity-95
-              drop-shadow-[0_0_90px_rgba(0,255,140,0.25)]"
+              className="object-cover object-center"
             />
-          </motion.div>
-
-          {/* Glass Ring Hover */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.4 }}
-            className="absolute top-1/2 left-1/2 h-[520px] w-[520px]
-            -translate-x-1/2 -translate-y-1/2 rounded-full
-            border border-white/15"
-          />
+          </div>
         </motion.div>
 
         {/* =============================== */}
-        {/* RIGHT: Text Content */}
+        {/* RIGHT: Text */}
         {/* =============================== */}
-        <div className="space-y-10 md:-translate-y-6">
+        <div className="space-y-10 text-center md:text-left">
           {/* Label */}
           <p className="text-sm uppercase tracking-[0.35em] text-white/40">
-            Behind the work
+            Profile
           </p>
 
-          {/* Statement */}
+          {/* Heading */}
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-            I build secure systems <br />
-            with cinematic precision.
+            Rajjak Ahmed
           </h2>
 
           {/* Description */}
-          <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-xl">
-            I’m Rajjak Ahmed — an aspiring full stack developer focused on
-            backend engineering, encryption-first architectures, and building
-            products that feel modern, minimal, and powerful.
+          <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-xl mx-auto md:mx-0">
+            I’m an aspiring full stack developer focused on building secure,
+            scalable backend systems, modern UI experiences, and impactful
+            real-world products.
           </p>
 
           {/* Resume Button */}
@@ -155,9 +95,9 @@ export default function PhotoReveal() {
             download
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-3 px-11 py-5 rounded-full
-            bg-white text-black font-medium text-lg shadow-2xl
-            hover:shadow-[0_0_50px_rgba(0,255,140,0.25)]
+            className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-full
+            bg-white text-black font-medium text-lg shadow-xl
+            hover:shadow-[0_0_40px_rgba(0,255,140,0.18)]
             transition"
           >
             <Download size={20} />
@@ -166,7 +106,7 @@ export default function PhotoReveal() {
 
           {/* Signature */}
           <p className="text-sm text-white/40 tracking-wide">
-            Secure Backend • Full Stack • Cinematic UI
+            Full Stack • Security • Clean Engineering
           </p>
         </div>
       </motion.div>

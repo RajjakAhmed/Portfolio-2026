@@ -30,6 +30,12 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  /* Close menu after click */
+  const handleClick = (name: string) => {
+    setActive(name);
+    setOpen(false);
+  };
+
   return (
     <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full px-4">
       {/* Navbar */}
@@ -88,20 +94,20 @@ export default function Navbar() {
         />
       </nav>
 
-      {/* Mobile Dropdown (iOS Touch Select Style) */}
+      {/* Mobile Dropdown */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35 }}
             className="md:hidden mt-4 mx-auto max-w-sm rounded-3xl
             border border-white/15 bg-white/10 backdrop-blur-xl shadow-2xl overflow-hidden"
           >
             <MobileTouchMenu
               links={navLinks}
-              close={() => setOpen(false)}
+              onSelect={handleClick}
             />
           </motion.div>
         )}
@@ -111,38 +117,41 @@ export default function Navbar() {
 }
 
 /* ============================= */
-/* iOS Style Touch Drag Menu */
+/* iOS Style Mobile Touch Menu */
 /* ============================= */
 
 function MobileTouchMenu({
   links,
-  close,
+  onSelect,
 }: {
   links: { name: string; href: string }[];
-  close: () => void;
+  onSelect: (name: string) => void;
 }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   /* Finger slide highlight */
   const handleTouchMove = (e: React.TouchEvent) => {
     const touchY = e.touches[0].clientY;
-
     const items = document.querySelectorAll(".mobile-item");
 
     items.forEach((item, index) => {
       const rect = item.getBoundingClientRect();
-
       if (touchY >= rect.top && touchY <= rect.bottom) {
         setActiveIndex(index);
       }
     });
   };
 
-  /* Navigate on finger release */
+  /* Navigate smoothly on release */
   const handleTouchEnd = () => {
     if (activeIndex !== null) {
-      window.location.hash = links[activeIndex].href;
-      close();
+      const target = document.querySelector(
+        links[activeIndex].href
+      );
+
+      target?.scrollIntoView({ behavior: "smooth" });
+
+      onSelect(links[activeIndex].name);
     }
   };
 
@@ -153,8 +162,10 @@ function MobileTouchMenu({
       className="flex flex-col"
     >
       {links.map((link, i) => (
-        <div
+        <a
           key={link.name}
+          href={link.href}
+          onClick={() => onSelect(link.name)}
           className={`mobile-item px-7 py-5 text-lg font-medium transition
           ${
             activeIndex === i
@@ -163,7 +174,7 @@ function MobileTouchMenu({
           }`}
         >
           {link.name}
-        </div>
+        </a>
       ))}
     </div>
   );
